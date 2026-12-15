@@ -1,4 +1,4 @@
-﻿const base = require('@playwright/test');
+const base = require('@playwright/test');
 
 const USER = { username: 'NikhilReddy', password: 'Nikhil@7032' };
 

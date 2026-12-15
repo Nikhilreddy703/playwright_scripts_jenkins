@@ -1,4 +1,4 @@
-﻿const { test, expect, open, demo } = require('./helpers');
+const { test, expect, open, demo } = require('./helpers');
 
 test.describe('Tables', () => {
   test.beforeEach(async ({ app }) => open(app, 'tables'));

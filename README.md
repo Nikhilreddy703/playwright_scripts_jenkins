@@ -1,4 +1,4 @@
-﻿# Playwright + Jenkins POC (DEV / STG / PROD) with email report
+# Playwright + Jenkins POC (DEV / STG / PROD) with email report
 
 50 Playwright tests against the "Automate Manual" practice app. The Jenkins pipeline asks which environment to run, runs the tests, and emails a summary to your lead (To) and you (CC).
 

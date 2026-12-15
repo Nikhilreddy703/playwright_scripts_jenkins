@@ -1,4 +1,4 @@
-﻿// Single place that maps the environment name chosen in Jenkins -> URL.
+// Single place that maps the environment name chosen in Jenkins -> URL.
 const ENVIRONMENTS = {
   DEV: 'https://development-automate-manual-pa1l.vercel.app/',
   STG: 'https://stagingautomate-manual.vercel.app/',

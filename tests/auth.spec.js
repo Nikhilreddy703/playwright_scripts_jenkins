@@ -1,4 +1,4 @@
-﻿const { test, expect, login, demo, USER } = require('./helpers');
+const { test, expect, login, demo, USER } = require('./helpers');
 
 test.describe('Authentication', () => {
   test('AUTH-01 login page is displayed', async ({ page }) => {

@@ -1,4 +1,4 @@
-﻿const { test, expect, open } = require('./helpers');
+const { test, expect, open } = require('./helpers');
 
 test.describe('Dialogs', () => {
   test.beforeEach(async ({ app }) => open(app, 'dialogs'));

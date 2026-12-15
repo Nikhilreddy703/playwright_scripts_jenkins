@@ -1,4 +1,4 @@
-﻿// Playwright POC pipeline: pick DEV / STG / PROD, run 50 tests, email the summary.
+// Playwright POC pipeline: pick DEV / STG / PROD, run 50 tests, email the summary.
 //
 // One-time Jenkins setup (see README.md):
 //   1. Node.js 18+ installed on the agent (or NodeJS plugin + tools{} block)

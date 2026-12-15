@@ -1,4 +1,4 @@
-﻿const { defineConfig } = require('@playwright/test');
+const { defineConfig } = require('@playwright/test');
 const { ENV_NAME, BASE_URL } = require('./config/environments');
 
 console.log(`>>> Running against ${ENV_NAME}: ${BASE_URL}`);

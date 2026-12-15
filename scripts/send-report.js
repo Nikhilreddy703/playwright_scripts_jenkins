@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Reads results/results.json (Playwright JSON reporter) and emails a summary.
  *
  * Env vars (all set by the Jenkinsfile, or by you for a local run):
