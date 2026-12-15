@@ -12,7 +12,6 @@
 const fs = require('fs');
 const path = require('path');
 const nodemailer = require('nodemailer');
-const AdmZip = require('adm-zip');
 const { ENV_NAME, BASE_URL } = require('../config/environments');
 
 const ROOT = path.join(__dirname, '..');
@@ -110,13 +109,23 @@ function buildAttachments(failed, csvRows) {
     if (shot && fs.existsSync(shot.path)) add(`FAILED_${slug(c.title)}.png`, shot.path, `screenshot ${c.title}`);
   });
 
-  // full HTML report (includes traces + videos of failed tests) as one zip
-  if (failed.length && fs.existsSync(REPORT_DIR)) {
-    const zipPath = path.join(OUT_DIR, `playwright-report-${ENV_NAME}-build${jenkins.number}.zip`);
-    const zip = new AdmZip();
-    zip.addLocalFolder(REPORT_DIR);
-    zip.writeZip(zipPath);
-    add(path.basename(zipPath), zipPath, 'playwright-report.zip');
+  // One self-contained HTML file (screenshots embedded). Mail providers block zips of the
+  // Playwright report because they contain .js files, so we do NOT attach that zip.
+  if (failed.length) {
+    const items = failed.map((c, i) => {
+      const shot = c.attachments.find((a) => a.contentType === 'image/png');
+      const img = shot && fs.existsSync(shot.path)
+        ? `<img style="max-width:100%;border:1px solid #ccc" src="data:image/png;base64,${fs.readFileSync(shot.path).toString('base64')}">` : '';
+      return `<h3>${i + 1}. ${esc(c.title)}</h3>
+        <p>${esc(c.file)}${c.line ? ' &middot; ' + esc(c.line) : ''} &middot; ${c.startTime ? esc(fmtDate(c.startTime)) : ''} &middot; ${fmtDur(c.duration)}</p>
+        <pre style="background:#fdecea;padding:10px;white-space:pre-wrap">${esc(c.error)}</pre>${img}<hr>`;
+    }).join('\n');
+    const detailsPath = path.join(OUT_DIR, `failure-details-${ENV_NAME}-build${jenkins.number}.html`);
+    fs.writeFileSync(detailsPath, `<!doctype html><meta charset="utf-8"><title>Failure details</title>
+      <body style="font-family:Segoe UI,Arial,sans-serif;max-width:1000px;margin:20px auto">
+      <h2>${ENV_NAME} &middot; build #${esc(jenkins.number)} &middot; ${failed.length} failed test(s)</h2>
+      <p>URL tested: ${esc(BASE_URL)}</p>${items}</body>`);
+    add(path.basename(detailsPath), detailsPath, 'failure-details.html');
   }
   return { list, skipped };
 }
@@ -197,7 +206,9 @@ function buildHtml({ stats, cases, passed, failed, skippedN, duration, started, 
   <h3>Attachments</h3>
   <ul style="font-size:13px">${attachInfo.list.map((a) => `<li>${esc(a.filename)}</li>`).join('') || '<li>none</li>'}</ul>
   ${attachInfo.skipped.length ? `<p style="font-size:12px;color:#b3261e">Not attached (size limit): ${esc(attachInfo.skipped.join(', '))} &mdash; available in Jenkins artifacts.</p>` : ''}
-  <p style="font-size:12px;color:#5f6368">Open <code>playwright-report-*.zip</code> &rarr; unzip &rarr; open <code>index.html</code> for the full report with screenshots and traces. This is an automated message from Jenkins.</p>
+  <p style="font-size:12px;color:#5f6368">Open <code>failure-details-*.html</code> in a browser for each failure with its screenshot.
+  ${jenkins.url ? `Full interactive report (traces): <a href="${esc(jenkins.url)}artifact/playwright-report/index.html">${esc(jenkins.url)}artifact/playwright-report/index.html</a> (needs access to Jenkins).` : ''}
+  This is an automated message from Jenkins.</p>
   </div>`;
 }
 

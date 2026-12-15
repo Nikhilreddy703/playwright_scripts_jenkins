@@ -13,7 +13,6 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",
-    "adm-zip": "^0.5.16",
     "cross-env": "^7.0.3",
     "nodemailer": "^6.9.16"
   }

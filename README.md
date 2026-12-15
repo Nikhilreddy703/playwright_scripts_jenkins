@@ -55,7 +55,7 @@ A run with failing tests is marked **UNSTABLE** (yellow), not FAILED, and the em
 - Totals: total / passed / failed / skipped / pass rate, plus results per test file
 - **Each failed test**: name, file:line, date/time, duration and the failure reason (expected vs received)
 - Execution history: last 5 runs (build, env, date, pass/fail counts, status)
-- Attachments (only for failures): screenshot of each failed test, `failed-tests.csv`, and `playwright-report-<ENV>-build<N>.zip` (full HTML report with traces; unzip and open `index.html`). Attachments above 20 MB total are skipped and noted in the mail (change with `MAX_ATTACH_MB`).
+- Attachments (only for failures): screenshot of each failed test, `failed-tests.csv`, and `failure-details-<ENV>-build<N>.html` (every failure with its screenshot, opens offline in any browser). The Playwright report zip is deliberately NOT attached: Gmail/Outlook block archives containing .js files. The email links to the full report (with traces) in the Jenkins build artifacts instead.
 
 If the pipeline dies before any results exist (e.g. npm install fails) an `[ERROR]` email with the build link is sent instead.
 
