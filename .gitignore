@@ -1,0 +1,10 @@
+﻿node_modules/
+test-results/
+playwright-report/
+results/
+email-attachments/
+email-preview.html
+email-preview.png
+history/
+email-subject.txt
+
