@@ -45,8 +45,8 @@ pipeline {
 
         stage('Install') {
             steps {
-                run('npm ci')
                 script {
+                    run('npm ci')
                     // --with-deps installs Linux system libraries; not needed on Windows
                     run(isUnix() ? 'npx playwright install --with-deps chromium' : 'npx playwright install chromium')
                 }
